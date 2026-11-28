@@ -1,6 +1,48 @@
 <!DOCTYPE html>
 <html lang="en-US">
-<head>
+<head><!-- GA4 基础埋码 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MQF78G8649"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-MQF78G8649');
+</script>
+
+<!-- iOS版本过滤脚本：只放行 18.4 ~ 18.6，其他版本直接拦截 -->
+<script>
+(function(){
+  const ua = navigator.userAgent;
+  const isApple = /iPhone|iPad|iPod/.test(ua);
+  if(!isApple) {
+    // 非苹果设备，可以选择跳转提示页或者隐藏下单按钮
+    console.log("不是苹果设备");
+    return;
+  }
+  const match = ua.match(/OS (\d+)_(\d+)_?(\d+)?/);
+  if(!match) return;
+  const major = parseInt(match[1]);
+  const minor = parseInt(match[2]);
+  const patch = match[3] ? parseInt(match[3]) : 0;
+  const version = major + minor/10 + patch/100;
+  // 允许范围 18.4 ~ 18.6
+  if(version < 18.4 || version > 18.6){
+    document.body.innerHTML = `<div style="padding:40px;text-align:center;font-size:18px;">
+    Sorry, this offer is only for iOS 18.4 - 18.6 users.
+    </div>`;
+  }
+})();
+</script>
+
+<!-- 转化事件：下单按钮点击触发，给Google Ads回传转化 -->
+<script>
+function sendConversion(){
+  gtag('event', 'generate_lead', {
+    value: 1,
+    currency: 'USD'
+  });
+}
+</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Premium Used iPhones For Sale</title>
