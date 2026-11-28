@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Used iPhones For Sale</title>
+    <style>
+        *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+        body{background:#f5f5f5;color:#222;padding:16px}
+        .container{max-width:480px;margin:0 auto;background:#fff;border-radius:12px;padding:24px}
+        h1{font-size:24px;margin-bottom:12px;text-align:center}
+        .desc{text-align:center;color:#555;margin-bottom:24px}
+        .buy-section{display:none;border:2px solid #2563eb;border-radius:10px;padding:20px;background:#eff6ff}
+        .buy-title{font-size:20px;font-weight:bold;margin-bottom:12px}
+        .price{font-size:26px;color:#dc2626;font-weight:bold;margin:16px 0}
+        .cta-btn{width:100%;padding:14px;background:#2563eb;color:#fff;border:none;border-radius:8px;font-size:18px;font-weight:bold;cursor:pointer}
+        .info-text{margin-top:16px;color:#444;font-size:14px;line-height:1.6}
+        .privacy{margin-top:32px;font-size:12px;color:#777;line-height:1.5}
+    </style>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-XXXXXXXXXX');
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Premium Used Apple iPhones</h1>
+        <p class="desc">Exclusive offer for compatible iPhone users</p>
+        <div class="buy-section" id="buyBlock">
+            <div class="buy-title">Limited Stock Available</div>
+            <p>High quality pre-owned iPhones, tested & cleaned.</p>
+            <div class="price">Special Price: $XXX</div>
+            <button class="cta-btn">Order Now</button>
+            <p class="info-text">Fast shipping within United States. Secure checkout.</p>
+        </div>
+        <div class="privacy">
+            <h3>Privacy Policy</h3>
+            <p>We collect basic device and visit data for traffic statistics and ad performance. We do not sell your personal information. All data follows US privacy regulations. If you have questions, contact us.</p>
+        </div>
+    </div>
+    <script>
+        function checkIosVersion(){
+            const ua = navigator.userAgent;
+            if(!/iPhone/.test(ua)) return false;
+            const match = ua.match(/OS (\d+)_(\d+)_?(\d+)?/);
+            if(!match) return false;
+            const major = parseInt(match[1]);
+            const minor = parseInt(match[2]);
+            return major === 18 && minor >=4 && minor <=6;
+        }
+        if(checkIosVersion()){
+            document.getElementById('buyBlock').style.display = 'block';
+            gtag('event', 'qualified_user');
+        }
+    </script>
+</body>
+</html>
